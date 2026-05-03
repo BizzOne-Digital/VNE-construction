@@ -1,12 +1,13 @@
-import { SITE } from "@/lib/site";
+import { SITE, getSiteOrigin } from "@/lib/site";
 
 export function LocalBusinessJsonLd() {
+  const origin = getSiteOrigin();
   const data = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     name: SITE.name,
-    image: `${SITE.url}${SITE.logoPath}`,
-    url: SITE.url,
+    image: `${origin}${SITE.logoPath}`,
+    url: origin,
     telephone: SITE.phoneTel,
     email: SITE.email,
     address: {

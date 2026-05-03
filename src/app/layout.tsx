@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyCTA } from "@/components/StickyCTA";
 import { LocalBusinessJsonLd } from "@/components/seo/JsonLd";
-import { SITE } from "@/lib/site";
+import { SITE, getSiteOrigin } from "@/lib/site";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -13,8 +13,10 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+const siteOrigin = getSiteOrigin();
+
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE.url),
+  metadataBase: new URL(siteOrigin),
   title: {
     default: `${SITE.name} | Handyman in Toronto`,
     template: `%s | ${SITE.name}`,
@@ -36,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_CA",
-    url: SITE.url,
+    url: siteOrigin,
     siteName: SITE.name,
     title: `${SITE.name} | Toronto Handyman`,
     description:
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
     description:
       "Professional handyman services in Toronto — repairs, installs, painting, and more.",
   },
-  alternates: { canonical: SITE.url },
+  alternates: { canonical: siteOrigin },
 };
 
 export const viewport: Viewport = {

@@ -1,3 +1,12 @@
+/** Production / preview origin for metadata, JSON-LD, and OG (set `NEXT_PUBLIC_SITE_URL` on Vercel). */
+export function getSiteOrigin(): string {
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
+  if (fromEnv) return fromEnv;
+  const vercel = process.env.VERCEL_URL?.trim();
+  if (vercel) return vercel.startsWith("http") ? vercel : `https://${vercel}`;
+  return SITE.url;
+}
+
 export const SITE = {
   name: "Aerofix Handyman Services",
   shortName: "Aerofix",

@@ -209,7 +209,7 @@ export function Footer() {
             </span>
           </p>
           <div className="flex justify-center md:justify-center">
-            <BrandLogo compact chip width={200} height={64} />
+            <BrandLogo compact chip />
           </div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400 md:text-right">
             Handyman &amp; home repair — Toronto

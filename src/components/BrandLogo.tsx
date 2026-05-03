@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import brandLogo from "@/assets/aerofix-logo.png";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 type Props = {
   className?: string;
-  width?: number;
-  height?: number;
   priority?: boolean;
   compact?: boolean;
   /**
@@ -20,16 +19,11 @@ type Props = {
 
 export function BrandLogo({
   className,
-  width = 200,
-  height = 62,
   priority,
   compact = false,
   chip = false,
   onDarkBackground = false,
 }: Props) {
-  const w = compact ? Math.round(width * 0.62) : width;
-  const h = compact ? Math.round(height * 0.62) : height;
-
   return (
     <Link
       href="/"
@@ -42,10 +36,10 @@ export function BrandLogo({
       aria-label={`${SITE.name} — home`}
     >
       <Image
-        src={SITE.logoPath}
+        src={brandLogo}
         alt="Aerofix Handyman Services logo"
-        width={w}
-        height={h}
+        width={brandLogo.width}
+        height={brandLogo.height}
         priority={priority}
         className={cn(
           "h-auto max-h-[50px] w-auto object-contain object-center sm:max-h-[54px] md:max-h-[58px]",
@@ -53,7 +47,7 @@ export function BrandLogo({
           !compact && "min-w-0 max-w-[132px] sm:max-w-[154px] md:max-w-[176px]",
           compact && "max-w-[96px] sm:max-w-[108px]",
           onDarkBackground &&
-            "drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] drop-shadow-[0_0_1px_rgba(255,255,255,0.25)]"
+            "invert drop-shadow-[0_2px_14px_rgba(0,0,0,0.5)] drop-shadow-[0_0_1px_rgba(255,255,255,0.4)]"
         )}
         sizes={compact ? "108px" : "(max-width: 768px) 140px, 180px"}
       />
